@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="14">
+  <title>A masked diffusion trajectory viewed as a path on a DAG of partially masked states</title>
+  <rect width="720" height="260" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6b6b6b"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#b509ac"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#a)">
+    <path d="M150 130L232 70"/>
+    <path d="M150 130L232 190"/>
+    <path d="M348 70L430 130"/>
+    <path d="M348 190L430 70"/>
+    <path d="M348 190L430 190"/>
+    <path d="M546 70L600 130"/>
+    <path d="M546 190L600 130"/>
+  </g>
+  <g fill="none" stroke="#b509ac" stroke-width="2.5" marker-end="url(#b)">
+    <path d="M150 130L232 70"/>
+    <path d="M348 70L430 130"/>
+    <path d="M546 130L600 130"/>
+  </g>
+  <g fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5">
+    <rect x="34" y="110" width="116" height="40" rx="6"/>
+    <rect x="232" y="50" width="116" height="40" rx="6" stroke="#b509ac" stroke-width="2.5"/>
+    <rect x="232" y="170" width="116" height="40" rx="6"/>
+    <rect x="430" y="50" width="116" height="40" rx="6"/>
+    <rect x="430" y="110" width="116" height="40" rx="6" stroke="#b509ac" stroke-width="2.5"/>
+    <rect x="430" y="170" width="116" height="40" rx="6"/>
+    <rect x="600" y="110" width="90" height="40" rx="6" stroke="#b509ac" stroke-width="2.5"/>
+  </g>
+  <g fill="#222" font-family="Roboto Mono, Menlo, monospace" text-anchor="middle">
+    <text x="92" y="135">■ ■ ■ ■</text>
+    <text x="290" y="75">C ■ ■ ■</text>
+    <text x="290" y="195">■ ■ O ■</text>
+    <text x="488" y="75">C ■ O ■</text>
+    <text x="488" y="135">C C ■ ■</text>
+    <text x="488" y="195">■ N O ■</text>
+    <text x="645" y="135">C C O N</text>
+  </g>
+  <g fill="#6b6b6b" text-anchor="middle" font-size="13">
+    <text x="92" y="235">s₀ (fully masked)</text>
+    <text x="290" y="235">unmask 1 block</text>
+    <text x="488" y="235">unmask 2 blocks</text>
+    <text x="645" y="235">x (complete)</text>
+  </g>
+</svg>

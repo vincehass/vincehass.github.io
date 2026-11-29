@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13">
+  <title>Three decoding schedules for a masked diffusion model</title>
+  <style>
+    .bg{fill:#ffffff} .tx{fill:#1b1b1d} .mut{fill:#6b6b75}
+    .mask{fill:#d4d4dc;stroke:#9a9aa5;stroke-width:1.2}
+    .tok{fill:#ffffff;stroke:#b509ac;stroke-width:1.8}
+    .ln{fill:none;stroke:#9a9aa5;stroke-width:1.4}
+    .mono{font-family:"Roboto Mono",Menlo,monospace;font-size:12px}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1c1c1d} .tx{fill:#e8e8e8} .mut{fill:#a5a5a8}
+      .mask{fill:#4a4a52;stroke:#7a7a85} .tok{fill:#26202c;stroke:#c86fc2}
+      .ln{stroke:#6f6f78}
+    }
+  </style>
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9a9aa5"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="290"/>
+
+  <!-- K = 1 -->
+  <text class="tx" x="24" y="34" font-weight="500">K = 1 — one network evaluation</text>
+  <g>
+    <rect class="mask" x="24" y="48" width="22" height="24" rx="3"/>
+    <rect class="mask" x="48" y="48" width="22" height="24" rx="3"/>
+    <rect class="mask" x="72" y="48" width="22" height="24" rx="3"/>
+    <rect class="mask" x="96" y="48" width="22" height="24" rx="3"/>
+  </g>
+  <path class="ln" d="M126 60H176" marker-end="url(#a2)"/>
+  <g>
+    <rect class="tok" x="186" y="48" width="22" height="24" rx="3"/>
+    <rect class="tok" x="210" y="48" width="22" height="24" rx="3"/>
+    <rect class="tok" x="234" y="48" width="22" height="24" rx="3"/>
+    <rect class="tok" x="258" y="48" width="22" height="24" rx="3"/>
+  </g>
+  <text class="mut mono" x="300" y="65">ceiling = TC(π★)  — product measures only</text>
+
+  <!-- K steps -->
+  <text class="tx" x="24" y="118" font-weight="500">K steps — the cost dial</text>
+  <g>
+    <rect class="mask" x="24" y="132" width="22" height="24" rx="3"/>
+    <rect class="mask" x="48" y="132" width="22" height="24" rx="3"/>
+    <rect class="mask" x="72" y="132" width="22" height="24" rx="3"/>
+    <rect class="mask" x="96" y="132" width="22" height="24" rx="3"/>
+  </g>
+  <path class="ln" d="M126 144H176" marker-end="url(#a2)"/>
+  <g>
+    <rect class="tok" x="186" y="132" width="22" height="24" rx="3"/>
+    <rect class="mask" x="210" y="132" width="22" height="24" rx="3"/>
+    <rect class="tok" x="234" y="132" width="22" height="24" rx="3"/>
+    <rect class="mask" x="258" y="132" width="22" height="24" rx="3"/>
+  </g>
+  <path class="ln" d="M288 144H338" marker-end="url(#a2)"/>
+  <g>
+    <rect class="tok" x="348" y="132" width="22" height="24" rx="3"/>
+    <rect class="tok" x="372" y="132" width="22" height="24" rx="3"/>
+    <rect class="tok" x="396" y="132" width="22" height="24" rx="3"/>
+    <rect class="tok" x="420" y="132" width="22" height="24" rx="3"/>
+  </g>
+  <text class="mut mono" x="462" y="149">Σⱼ E[TC(o_Bⱼ | o_B&lt;ⱼ)]</text>
+
+  <!-- K = L -->
+  <text class="tx" x="24" y="202" font-weight="500">K = L — one position per step, L evaluations</text>
+  <g>
+    <rect class="mask" x="24" y="216" width="22" height="24" rx="3"/>
+    <rect class="mask" x="48" y="216" width="22" height="24" rx="3"/>
+    <rect class="mask" x="72" y="216" width="22" height="24" rx="3"/>
+    <rect class="mask" x="96" y="216" width="22" height="24" rx="3"/>
+  </g>
+  <path class="ln" d="M126 216H176" marker-end="url(#a2)"/>
+  <path class="ln" d="M126 228H176" marker-end="url(#a2)"/>
+  <path class="ln" d="M126 240H176" marker-end="url(#a2)"/>
+  <g>
+    <rect class="tok" x="186" y="216" width="22" height="24" rx="3"/>
+    <rect class="mask" x="210" y="216" width="22" height="24" rx="3"/>
+    <rect class="mask" x="234" y="216" width="22" height="24" rx="3"/>
+    <rect class="mask" x="258" y="216" width="22" height="24" rx="3"/>
+  </g>
+  <text class="mut" x="290" y="224" font-size="11">… L! orders, each exactly scorable</text>
+  <text class="mut mono" x="290" y="243">ceiling = 0, for every reward</text>
+  <text class="mut" x="24" y="272" font-size="11">Grey = masked. Purple = written. Positions revealed in the same step are drawn independently, which is exactly what the ceiling prices.</text>
+</svg>

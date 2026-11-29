@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13">
+  <title>Tempered spectrum, retained rank and spectral slack</title>
+  <style>
+    .bg{fill:#ffffff}
+    .tx{fill:#1b1b1d}
+    .mut{fill:#6b6b75}
+    .keep{fill:#b509ac}
+    .drop{fill:#c9c9d1}
+    .ax{stroke:#9a9aa5;stroke-width:1.4;fill:none}
+    .trace{fill:#c0612b}
+    .slack{fill:#2e7d4f}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1c1c1d} .tx{fill:#e8e8e8} .mut{fill:#a5a5a8}
+      .keep{fill:#c86fc2} .drop{fill:#4a4a52} .ax{stroke:#6f6f78}
+      .trace{fill:#d8884f} .slack{fill:#5bb985}
+    }
+  </style>
+  <rect class="bg" width="760" height="320"/>
+
+  <text class="tx" x="24" y="30" font-weight="500">Spectrum of the centred teacher kernel</text>
+  <path class="ax" d="M24 190H350M24 190V60"/>
+  <g class="keep">
+    <rect x="34" y="72" width="12" height="118"/><rect x="50" y="88" width="12" height="102"/>
+    <rect x="66" y="100" width="12" height="90"/><rect x="82" y="110" width="12" height="80"/>
+    <rect x="98" y="120" width="12" height="70"/><rect x="114" y="129" width="12" height="61"/>
+    <rect x="130" y="137" width="12" height="53"/><rect x="146" y="145" width="12" height="45"/>
+  </g>
+  <g class="drop">
+    <rect x="170" y="155" width="12" height="35"/><rect x="186" y="162" width="12" height="28"/>
+    <rect x="202" y="168" width="12" height="22"/><rect x="218" y="173" width="12" height="17"/>
+    <rect x="234" y="177" width="12" height="13"/><rect x="250" y="181" width="12" height="9"/>
+    <rect x="266" y="184" width="12" height="6"/><rect x="282" y="186" width="12" height="4"/>
+    <rect x="298" y="187" width="12" height="3"/><rect x="314" y="188" width="12" height="2"/>
+  </g>
+  <path class="ax" d="M164 56V196" stroke-dasharray="4 4"/>
+  <g class="mut" font-size="11">
+    <text x="34" y="208">retained: m directions (λ₁ … λ_m)</text>
+    <text x="172" y="208">truncated</text>
+    <text x="34" y="226">tempered by α: λ ↦ λ<tspan baseline-shift="super" font-size="9">α</tspan>, flattening the spectrum</text>
+  </g>
+  <g class="tx" font-size="12">
+    <text x="24" y="256" font-weight="500">spectral slack n₀ = n − 1 − m</text>
+    <text x="24" y="276" class="mut" font-size="11">the directions the centred target leaves unconstrained — the</text>
+    <text x="24" y="292" class="mut" font-size="11">rank-n₀ projector that makes the certificate tight</text>
+  </g>
+
+  <text class="tx" x="420" y="30" font-weight="500">Certificate on the nuisance response Ξ</text>
+  <text class="mut" x="420" y="48" font-size="11">% of the latent norm at n = 256, m = 128, n₀ = 127</text>
+  <path class="ax" d="M448 250H740M448 250V62"/>
+  <g class="mut" font-size="10" text-anchor="end">
+    <text x="442" y="66">200%</text><text x="442" y="158">100%</text><text x="442" y="253">0</text>
+  </g>
+  <path class="ax" d="M448 62H740" stroke-dasharray="3 4"/>
+  <text class="mut" x="640" y="58" font-size="10">trivial bound</text>
+  <g class="trace">
+    <rect x="470" y="130" width="26" height="120"/>
+    <rect x="542" y="176" width="26" height="74"/>
+    <rect x="614" y="208" width="26" height="42"/>
+    <rect x="686" y="227" width="26" height="23"/>
+  </g>
+  <g class="slack">
+    <rect x="500" y="233" width="26" height="17"/>
+    <rect x="572" y="240" width="26" height="10"/>
+    <rect x="644" y="244" width="26" height="6"/>
+    <rect x="716" y="247" width="26" height="3"/>
+  </g>
+  <g class="mut" font-size="10" text-anchor="middle">
+    <text x="498" y="266">ε = 10⁻³</text><text x="570" y="266">10⁻⁴</text>
+    <text x="642" y="266">10⁻⁵</text><text x="714" y="266">10⁻⁶</text>
+  </g>
+  <g font-size="10" text-anchor="middle">
+    <text class="trace" x="483" y="124">142%</text><text class="trace" x="555" y="170">80%</text>
+    <text class="trace" x="627" y="202">45%</text><text class="trace" x="699" y="221">25%</text>
+    <text class="slack" x="513" y="227">10.6%</text><text class="slack" x="585" y="234">6.0%</text>
+    <text class="slack" x="657" y="238">3.4%</text><text class="slack" x="729" y="241">1.9%</text>
+  </g>
+  <g font-size="11">
+    <rect class="trace" x="448" y="286" width="11" height="11"/>
+    <text class="mut" x="465" y="296">trace bound</text>
+    <rect class="slack" x="570" y="286" width="11" height="11"/>
+    <text class="mut" x="587" y="296">spectral-slack bound — 180× tighter</text>
+  </g>
+</svg>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nadhir Hassen</title>
+  <meta name="description" content="Nadhir Hassen, Ph.D. Machine learning researcher at the Australian Institute for Machine Learning and Mila, working on generative flow networks, masked diffusion models and probabilistic inference.">
+  <meta name="author" content="Nadhir Hassen">
+  <meta property="og:title" content="Nadhir Hassen">
+  <meta property="og:description" content="Machine learning researcher in generative flow networks, masked diffusion models and probabilistic inference.">
+  <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>">
+</head>
+<body data-page="about">
+<main class="container">
+
+  <header class="post-header">
+    <h1 class="post-title"><b>Nadhir</b> Hassen, Ph.D.</h1>
+    <p class="desc"><span class="label">Research interests:</span> Generative Flow Networks · Masked Diffusion Models · Probabilistic Inference · Credit Assignment</p>
+  </header>
+
+  <article class="clearfix">
+    <div class="profile" id="profile"></div>
+
+    <div class="bio">
+      <p>👋 Hi, I am a machine learning researcher at the <a href="https://www.adelaide.edu.au/aiml/" target="_blank" rel="noopener">Australian Institute for Machine Learning (AIML)</a>, Adelaide University, and at <a href="https://mila.quebec/" target="_blank" rel="noopener">Mila – Quebec AI Institute</a>. I work on <b>probabilistic inference in sequential decision-making</b>, with a focus on <b>generative modelling</b> and <b>masked diffusion models</b> for discrete and continuous data.</p>
+
+      <p>My research develops methods that exploit graphical structure, such as hierarchies of masked states and block DAGs, to make training of generative flow networks (GFlowNets) and diffusion models more scalable and efficient. I apply them to molecule design, drug resistance, cell perturbation modelling and time-series forecasting. I work closely with Johan Verjans at AIML, and I have collaborated with Yoshua Bengio and Irina Rish at Mila. I have also worked on industry projects with <b>Morgan Stanley</b> (scaling laws and diffusion models for time series) and <b>Intact</b> (constrained MDPs for long-term customer retention).</p>
+
+      <p>I completed my <b>Ph.D.</b> in Computer Science at the <a href="https://www.adelaide.edu.au/" target="_blank" rel="noopener">University of Adelaide</a> (2023–2026), with a thesis on <em>Representation and Credit Assignment in Generative Flow Networks: From Probabilistic Forecasting to Masked Diffusion Models for Biological Systems</em>. Before that I received an <b>M.Sc.</b> in Computer Science and Applied Mathematics from <a href="https://www.polymtl.ca/" target="_blank" rel="noopener">Polytechnique Montréal</a>, with a thesis on approximate inference for Bayesian neural networks.</p>
+    </div>
+  </article>
+
+  <section class="section research-focus">
+    <h2>Research Focus: Structured Probabilistic Inference</h2>
+    <p class="vision"><b>Research vision.</b> I want generative models that can reason over long horizons: models that know which of many intermediate decisions caused a good outcome. A broader goal of my work is to make long-context credit assignment tractable in large language models and other dynamical systems.</p>
+    <ol class="pillars">
+      <li>
+        <b>Structured masked diffusion:</b> <span class="q">Can we plan over what to unmask, not only what to generate?</span>
+        I treat masked diffusion as a walk on a graph of partially masked states, and use hierarchies of masked states and block DAGs for planning and value estimation.
+        <span class="selected-work"><em>Selected work:</em> <a href="publications.html#pub-hassen2027abstract">Abstract Planning for Unmasked DAGs</a> (TMLR, under review), <a href="publications.html#pub-hassen2027multistep">Multi-Step Trajectory Balance</a> (AISTATS, under review)</span>
+      </li>
+      <li>
+        <b>Credit assignment in GFlowNets:</b> <span class="q">How should reward flow back through long, structured trajectories?</span>
+        I design trajectory-balance objectives and state representations, in the spectral, quantized and latent block-graph domains, that make GFlowNet training stable and sample-efficient.
+        <span class="selected-work"><em>Selected work:</em> <a href="publications.html#pub-hassen2026spectral">Spectral GFlowNets</a> (ICML 2026), <a href="publications.html#pub-hassen2025adaptive">Adaptive Quantization in GFlowNets</a> (NeurIPS 2025), <a href="publications.html#pub-liu2023gflowout">GFlowOut</a> (ICML 2023)</span>
+      </li>
+      <li>
+        <b>Probabilistic models for science and forecasting:</b> <span class="q">Can one model carry calibrated uncertainty from time series to biology?</span>
+        I build probabilistic sequence models for forecasting and biological systems, from foundation models for time series to drug-resistance and RNA-sequencing applications.
+        <span class="selected-work"><em>Selected work:</em> <a href="publications.html#pub-rasul2024lagllama">Lag-Llama</a> (ICML 2024), <a href="publications.html#pub-hassen2025flowselectivity">Flow-Selectivity SSM</a> (DICTA 2025, Best Paper), <a href="publications.html#pub-hassen2027latent">Latent Trajectory Balance</a> (TMLR, under review)</span>
+      </li>
+    </ol>
+    <p>I am always happy to discuss collaborations. Feel free to <a href="mailto:nadhir.hassen@adelaide.edu.au">email me</a>.</p>
+  </section>
+
+  <section class="section">
+    <h2>work in progress</h2>
+    <p class="wip-intro">Current submissions and ongoing projects. Papers under review are written up as posts below.</p>
+    <div id="wip"></div>
+  </section>
+
+  <section class="section">
+    <h2>news</h2>
+    <div id="news"></div>
+  </section>
+
+  <section class="section">
+    <h2><a href="blog.html">latest posts</a></h2>
+    <div id="latest-posts"><p class="empty">Loading…</p></div>
+  </section>
+
+  <section class="section">
+    <h2><a href="publications.html">selected publications</a></h2>
+    <div id="selected-pubs"></div>
+  </section>
+
+  <section class="social" id="social"></section>
+
+</main>
+<script src="assets/js/site-data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

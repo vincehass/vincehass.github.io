@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13">
+  <title>Grouping versus splitting coupled positions, and the separator-first schedule</title>
+  <style>
+    .bg{fill:#ffffff} .tx{fill:#1b1b1d} .mut{fill:#6b6b75}
+    .node{fill:#ffffff;stroke:#7a7a85;stroke-width:1.5}
+    .hit{fill:#fdeaf8;stroke:#b509ac;stroke-width:2.2}
+    .ok{fill:#eaf6ef;stroke:#2e7d4f;stroke-width:2.2}
+    .ln{fill:none;stroke:#9a9aa5;stroke-width:1.5}
+    .bad{fill:none;stroke:#c0612b;stroke-width:2.5}
+    .good{fill:none;stroke:#2e7d4f;stroke-width:2.5}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1c1c1d} .tx{fill:#e8e8e8} .mut{fill:#a5a5a8}
+      .node{fill:#2a2a2d;stroke:#8a8a95} .hit{fill:#2c2334;stroke:#c86fc2}
+      .ok{fill:#1e2e25;stroke:#5bb985} .ln{stroke:#6f6f78} .bad{stroke:#d8884f} .good{stroke:#5bb985}
+    }
+  </style>
+  <rect class="bg" width="760" height="330"/>
+
+  <text class="tx" x="24" y="28" font-weight="500">Which positions share a step decides what the sampler can represent</text>
+
+  <!-- coupled chain reference -->
+  <text class="mut" x="24" y="56" font-size="11">target couples neighbouring positions: 1 — 2 — 3 — 4 — 5 — 6</text>
+
+  <!-- grouped -->
+  <text class="tx" x="24" y="92" font-size="12">grouped {1,2,3}, {4,5,6}</text>
+  <g>
+    <circle class="hit" cx="40" cy="128" r="15"/><circle class="hit" cx="86" cy="128" r="15"/><circle class="hit" cx="132" cy="128" r="15"/>
+    <circle class="node" cx="178" cy="128" r="15"/><circle class="node" cx="224" cy="128" r="15"/><circle class="node" cx="270" cy="128" r="15"/>
+  </g>
+  <g class="bad">
+    <path d="M40 108q23-22 46 0"/><path d="M86 108q23-22 46 0"/>
+  </g>
+  <path class="ln" d="M147 128h16M193 128h16M239 128h16"/>
+  <g class="tx" text-anchor="middle" font-size="12">
+    <text x="40" y="133">1</text><text x="86" y="133">2</text><text x="132" y="133">3</text>
+    <text x="178" y="133">4</text><text x="224" y="133">5</text><text x="270" y="133">6</text>
+  </g>
+  <text class="mut" x="24" y="166" font-size="11">coupled pairs trapped inside one step → ceiling &gt; 0</text>
+
+  <!-- split -->
+  <text class="tx" x="420" y="92" font-size="12">split {1,3,5}, {2,4,6}</text>
+  <g>
+    <circle class="ok" cx="436" cy="128" r="15"/><circle class="node" cx="482" cy="128" r="15"/><circle class="ok" cx="528" cy="128" r="15"/>
+    <circle class="node" cx="574" cy="128" r="15"/><circle class="ok" cx="620" cy="128" r="15"/><circle class="node" cx="666" cy="128" r="15"/>
+  </g>
+  <g class="good">
+    <path d="M436 108q23-22 46 0"/><path d="M482 108q23-22 46 0"/><path d="M528 108q23-22 46 0"/>
+  </g>
+  <g class="tx" text-anchor="middle" font-size="12">
+    <text x="436" y="133">1</text><text x="482" y="133">2</text><text x="528" y="133">3</text>
+    <text x="574" y="133">4</text><text x="620" y="133">5</text><text x="666" y="133">6</text>
+  </g>
+  <text class="mut" x="420" y="166" font-size="11">every pair split by an earlier step → ceiling = 0</text>
+
+  <!-- separator schedule -->
+  <text class="tx" x="24" y="214" font-weight="500">Separator-first on a chain: exact sampling in ⌈log₂(L+1)⌉ steps</text>
+  <g>
+    <circle class="node" cx="60" cy="258" r="14"/><circle class="node" cx="110" cy="258" r="14"/><circle class="node" cx="160" cy="258" r="14"/>
+    <circle class="hit" cx="210" cy="258" r="14"/>
+    <circle class="node" cx="260" cy="258" r="14"/><circle class="node" cx="310" cy="258" r="14"/><circle class="node" cx="360" cy="258" r="14"/>
+  </g>
+  <path class="ln" d="M74 258h22M124 258h22M174 258h22M224 258h22M274 258h22M324 258h22"/>
+  <text class="mut" x="210" y="232" font-size="11" text-anchor="middle">step 1: reveal the separator</text>
+  <path class="good" d="M196 276q-70 22-136 0" marker-end=""/>
+  <path class="good" d="M224 276q70 22 136 0"/>
+  <text class="mut" x="128" y="300" font-size="11" text-anchor="middle">left half now independent …</text>
+  <text class="mut" x="292" y="300" font-size="11" text-anchor="middle">… of the right half</text>
+  <text class="mut" x="420" y="246" font-size="11">Each level halves what remains, so d = ⌈log₂(L+1)⌉ levels</text>
+  <text class="mut" x="420" y="266" font-size="11">exhaust the sequence — L network evaluations become log L.</text>
+  <text class="mut" x="420" y="294" font-size="11">If the graph is only approximate, the schedule read off it</text>
+  <text class="mut" x="420" y="312" font-size="11">costs at most ε_G, the graph’s own projection error.</text>
+</svg>

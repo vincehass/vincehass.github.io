@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13">
+  <title>The two-timescale SpecWM-GFN loop</title>
+  <style>
+    .bg{fill:#ffffff}
+    .tx{fill:#1b1b1d}
+    .mut{fill:#6b6b75}
+    .box{fill:#f7f7f8;stroke:#9a9aa5;stroke-width:1.5}
+    .fast{fill:#f3edfa;stroke:#b509ac;stroke-width:1.8}
+    .slow{fill:#fdf1e8;stroke:#c0612b;stroke-width:1.8}
+    .kern{fill:#eaf6ef;stroke:#2e7d4f;stroke-width:2.5}
+    .ln{fill:none;stroke:#9a9aa5;stroke-width:1.5}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1c1c1d}
+      .tx{fill:#e8e8e8}
+      .mut{fill:#a5a5a8}
+      .box{fill:#2a2a2d;stroke:#6f6f78}
+      .fast{fill:#2c2334;stroke:#c86fc2}
+      .slow{fill:#33261d;stroke:#d8884f}
+      .kern{fill:#1e2e25;stroke:#5bb985}
+      .ln{stroke:#6f6f78}
+    }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9a9aa5"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="300"/>
+
+  <g class="ln" marker-end="url(#ar)">
+    <path d="M150 90H212"/>
+    <path d="M338 90H400"/>
+    <path d="M526 90H588"/>
+    <path d="M650 118V150"/>
+    <path d="M588 170H470"/>
+    <path d="M380 190V215"/>
+    <path d="M300 230H175"/>
+    <path d="M110 215V118"/>
+  </g>
+
+  <rect class="fast" x="30" y="66" width="120" height="48" rx="6"/>
+  <rect class="fast" x="212" y="66" width="126" height="48" rx="6"/>
+  <rect class="fast" x="400" y="66" width="126" height="48" rx="6"/>
+  <rect class="fast" x="588" y="66" width="126" height="48" rx="6"/>
+  <rect class="slow" x="588" y="150" width="126" height="44" rx="6"/>
+  <rect class="kern" x="300" y="150" width="190" height="44" rx="6"/>
+  <rect class="slow" x="175" y="208" width="205" height="44" rx="6"/>
+
+  <g class="tx" text-anchor="middle" font-weight="500">
+    <text x="90" y="86">GFlowNet policy</text>
+    <text x="275" y="86">fragment trajectories</text>
+    <text x="463" y="86">encoder f<tspan baseline-shift="sub" font-size="10">θ</tspan></text>
+    <text x="651" y="86">pessimistic reward</text>
+    <text x="651" y="170">BOLTZ-2 oracle</text>
+    <text x="395" y="170">teacher kernel K<tspan baseline-shift="super" font-size="10">α</tspan></text>
+    <text x="277" y="228">spectral alignment</text>
+  </g>
+  <g class="mut" text-anchor="middle" font-size="11">
+    <text x="90" y="103">random features, D</text>
+    <text x="275" y="103">assemble fragments</text>
+    <text x="463" y="103">SE(3)-invariant</text>
+    <text x="651" y="103">ŷ − β<tspan baseline-shift="sub" font-size="9">eff</tspan> u</text>
+    <text x="651" y="186">pose, ipTM, affinity</text>
+    <text x="395" y="186">centred, tempered</text>
+    <text x="277" y="244">masked loss ‖S̃ − K<tspan baseline-shift="super" font-size="9">α</tspan>‖²</text>
+  </g>
+
+  <g class="mut" font-size="11">
+    <text x="536" y="162">top-K</text>
+    <text x="500" y="143">affinity / IFP</text>
+    <text x="392" y="208">re-align</text>
+    <text x="30" y="276">● fast timescale: policy updates on a frozen latent manifold</text>
+    <text x="400" y="276">● slow timescale: oracle labels, kernel rebuilt, encoder re-aligned</text>
+  </g>
+  <circle cx="24" cy="272" r="4" fill="#b509ac"/>
+  <circle cx="394" cy="272" r="4" fill="#c0612b"/>
+
+  <text class="mut" x="30" y="36" font-size="12">One object — the tempered teacher kernel — fixes the geometry, bounds the sampler, calibrates pessimism and governs stability.</text>
+</svg>

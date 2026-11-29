@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Block-wise decoding: masked tokens revealed in K steps</title>
+  <style>
+    .bg{fill:#f7f7f8} .mask{fill:#d4d4dc} .tok{fill:#b509ac}
+    .mut{fill:#8a8a95} .ar{stroke:#8a8a95;stroke-width:1.4;fill:none}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#232325} .mask{fill:#4a4a52} .tok{fill:#c86fc2}
+      .mut{fill:#6f6f78} .ar{stroke:#6f6f78}
+    }
+  </style>
+  <rect class="bg" width="160" height="120" rx="6"/>
+  <g class="mask">
+    <rect x="14" y="22" width="12" height="16" rx="2"/><rect x="28" y="22" width="12" height="16" rx="2"/>
+    <rect x="42" y="22" width="12" height="16" rx="2"/><rect x="56" y="22" width="12" height="16" rx="2"/>
+  </g>
+  <path class="ar" d="M74 30h14"/>
+  <g>
+    <rect class="tok" x="94" y="22" width="12" height="16" rx="2"/>
+    <rect class="mask" x="108" y="22" width="12" height="16" rx="2"/>
+    <rect class="tok" x="122" y="22" width="12" height="16" rx="2"/>
+    <rect class="mask" x="136" y="22" width="12" height="16" rx="2"/>
+  </g>
+  <path class="ar" d="M80 46v10H46v10"/>
+  <g>
+    <rect class="tok" x="14" y="66" width="12" height="16" rx="2"/><rect class="tok" x="28" y="66" width="12" height="16" rx="2"/>
+    <rect class="tok" x="42" y="66" width="12" height="16" rx="2"/><rect class="tok" x="56" y="66" width="12" height="16" rx="2"/>
+  </g>
+  <path class="ar" d="M74 74h14"/>
+  <text class="mut" x="94" y="79" font-size="12">π ∝ R</text>
+  <text class="mut" x="14" y="104" font-size="11">K-step block decoding</text>
+</svg>

@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Working files kept out of the published site
+website_prompt.md
+Nadhir_CV-3.pdf
