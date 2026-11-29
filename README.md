@@ -17,7 +17,7 @@ Personal academic website and research blog, styled after the [al-folio](https:/
 │   ├── js/site-data.js   ← YOUR CONTENT: profile links, news, publications, post list
 │   ├── js/main.js        Navbar, footer, theme toggle, Ctrl+K palette, page rendering
 │   ├── js/post.js        Post rendering, table of contents, "Cite this post"
-│   ├── img/profile.jpg   Your photo (add it; an "NH" monogram shows until then)
+│   ├── img/profile.jpg   Your photo (an "NH" monogram shows if it is missing)
 │   └── pdf/nadhir-hassen-cv.pdf
 └── README.md
 ```
