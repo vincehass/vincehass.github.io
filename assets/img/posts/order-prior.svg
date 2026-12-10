@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Trajectory balance on the unmasking DAG with an order-prior backward policy: the schedule probability appears in the forward and backward terms and cancels, leaving only per-step denoiser conditionals.">
+  <title>An order-prior backward policy cancels the schedule probability</title>
+  <style>
+    .bg{fill:#ffffff}
+    .tx{fill:#1b1b1d} .mut{fill:#6b6b75} .ttl{fill:#1b1b1d;font-weight:600}
+    .n{fill:#f7f7f8;stroke:#9a9aa5;stroke-width:1.5}
+    .hi{fill:#e7f0fd;stroke:#1465D8;stroke-width:2}
+    .fe{fill:none;stroke:#1465D8;stroke-width:2.2}
+    .be{fill:none;stroke:#2e7d4f;stroke-width:2.2;stroke-dasharray:5 4}
+    .e{fill:none;stroke:#c9c9d1;stroke-width:1.4}
+    .cancel{fill:none;stroke:#c0612b;stroke-width:2}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1c1c1d} .tx{fill:#e8e8e8} .ttl{fill:#e8e8e8} .mut{fill:#a5a5a8}
+      .n{fill:#2a2a2d;stroke:#6f6f78} .hi{fill:#15233a;stroke:#5a9eff}
+      .fe{stroke:#5a9eff} .be{stroke:#5bb985} .e{stroke:#4a4a52} .cancel{stroke:#d8884f}
+    }
+  </style>
+  <defs>
+    <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1465D8"/></marker>
+    <marker id="ba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d4f"/></marker>
+  </defs>
+  <rect class="bg" width="760" height="300"/>
+
+  <text class="ttl" x="14" y="22">Many unmasking orders, one sequence</text>
+
+  <!-- lattice of partially revealed states -->
+  <g class="e">
+    <path d="M110 74 230 48M110 74 230 110M110 74 230 160
+             M230 48 350 60M230 48 350 112M230 110 350 60M230 110 350 160
+             M230 160 350 112M230 160 350 160
+             M350 60 470 110M350 112 470 110M350 160 470 110"/>
+  </g>
+  <g class="fe" marker-end="url(#fa)">
+    <path d="M118 71 222 51"/><path d="M238 50 342 60"/><path d="M358 65 462 106"/>
+  </g>
+  <g class="be" marker-end="url(#ba)">
+    <path d="M462 118 358 160"/><path d="M342 165 238 164"/><path d="M222 160 118 80"/>
+  </g>
+  <g class="n">
+    <circle cx="230" cy="110" r="10"/><circle cx="230" cy="160" r="10"/>
+    <circle cx="350" cy="112" r="10"/><circle cx="350" cy="160" r="10"/>
+  </g>
+  <g class="hi">
+    <circle cx="110" cy="74" r="12"/><circle cx="230" cy="48" r="10"/>
+    <circle cx="350" cy="60" r="10"/><circle cx="470" cy="110" r="12"/>
+  </g>
+  <text class="mut" x="110" y="106" text-anchor="middle">all masked</text>
+  <text class="mut" x="478" y="140">complete sequence</text>
+  <g class="mut" font-size="12">
+    <text x="140" y="190">forward</text><text x="140" y="206">path</text>
+    <text x="300" y="206">backward path (order prior)</text>
+  </g>
+
+  <!-- the cancellation -->
+  <text class="ttl" x="540" y="56">what survives</text>
+  <text class="tx" x="540" y="86">P(σ) · Π f(token | seen)</text>
+  <path class="cancel" d="M538 81h30"/>
+  <path class="ln" d="M538 100h190"/>
+  <text class="tx" x="540" y="122">P(σ)</text>
+  <path class="cancel" d="M538 117h30"/>
+  <text class="mut" x="540" y="156">= per-step denoiser</text>
+  <text class="mut" x="540" y="172">conditionals only</text>
+
+  <path class="e" d="M14 232h732" stroke-dasharray="4 4"/>
+  <text class="mut" x="14" y="256">The L! sum is never formed: the order-prior backward policy makes the schedule factor identical on both sides.</text>
+  <text class="mut" x="14" y="276">No ELBO, no one-pass surrogate, and K blocks in place of L steps when within-block dependence allows.</text>
+</svg>

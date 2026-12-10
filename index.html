@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nadhir Hassen</title>
-  <meta name="description" content="Nadhir Hassen, Ph.D. Machine learning researcher at the Australian Institute for Machine Learning and Mila, working on generative flow networks, masked diffusion models and probabilistic inference.">
+  <meta name="description" content="Nadhir Hassen, machine learning researcher at the Australian Institute for Machine Learning and Mila. Generative world models, reinforcement learning and graph theory: credit assignment on the DAGs that generative flow networks and masked diffusion models walk.">
   <meta name="author" content="Nadhir Hassen">
   <meta property="og:title" content="Nadhir Hassen">
   <meta property="og:description" content="Machine learning researcher in generative flow networks, masked diffusion models and probabilistic inference.">
@@ -22,39 +22,44 @@
 
   <header class="post-header">
     <h1 class="post-title"><b>Nadhir</b> Hassen, Ph.D.</h1>
-    <p class="desc"><span class="label">Research interests:</span> Generative Flow Networks · Masked Diffusion Models · Probabilistic Inference · Credit Assignment</p>
+    <p class="desc"><span class="label">Research interests:</span> Graphical Models · Agent Optimization · Generative Flow Networks · Masked Diffusion Models · Probabilistic Inference · Credit Assignment</p>
   </header>
 
   <article class="clearfix">
     <div class="profile" id="profile"></div>
 
     <div class="bio">
-      <p>👋 Hi, I am a machine learning researcher at the <a href="https://www.adelaide.edu.au/aiml/" target="_blank" rel="noopener">Australian Institute for Machine Learning (AIML)</a>, Adelaide University, and at <a href="https://mila.quebec/" target="_blank" rel="noopener">Mila – Quebec AI Institute</a>. I work on <b>probabilistic inference in sequential decision-making</b>, with a focus on <b>generative modelling</b> and <b>masked diffusion models</b> for discrete and continuous data.</p>
+      <p>👋 Hi, I am a machine learning researcher at the <a href="https://www.adelaide.edu.au/aiml/" target="_blank" rel="noopener">Australian Institute for Machine Learning (AIML)</a>, Adelaide University, and at <a href="https://mila.quebec/" target="_blank" rel="noopener">Mila – Quebec AI Institute</a>. I build <b>generative world models</b> — models that learn the dynamics of an environment well enough to plan inside it — and study them where <b>reinforcement learning</b> meets <b>graph theory</b>: an agent choosing actions over a directed acyclic graph of partial states, and the credit for a reward having to travel back along it.</p>
 
-      <p>My research develops methods that exploit graphical structure, such as hierarchies of masked states and block DAGs, to make training of generative flow networks (GFlowNets) and diffusion models more scalable and efficient. I apply them to molecule design, drug resistance, cell perturbation modelling and time-series forecasting. I work closely with Johan Verjans at AIML, and I have collaborated with Yoshua Bengio and Irina Rish at Mila. I have also worked on industry projects with <b>Morgan Stanley</b> (scaling laws and diffusion models for time series) and <b>Intact</b> (constrained MDPs for long-term customer retention).</p>
+      <p>That framing is what generative flow networks (GFlowNets) and masked diffusion models have in common: both are policies on a graph, trained to sample in proportion to a reward rather than to maximise it. My work exploits the <b>structure of that graph</b> — hierarchies of masked states, block DAGs, separator and elimination orders — to decide what a world model must represent, how reward should flow backwards through long trajectories, and what the geometry of its latent space fixes before training even starts. I apply them to molecule design, drug resistance, cell perturbation modelling and time-series forecasting. I work closely with Johan Verjans at AIML, and I have collaborated with Yoshua Bengio and Irina Rish at Mila. I have also worked on industry projects with <b>Morgan Stanley</b>, on scaling laws and diffusion models for masked time series.</p>
 
-      <p>I completed my <b>Ph.D.</b> in Computer Science at the <a href="https://www.adelaide.edu.au/" target="_blank" rel="noopener">University of Adelaide</a> (2023–2026), with a thesis on <em>Representation and Credit Assignment in Generative Flow Networks: From Probabilistic Forecasting to Masked Diffusion Models for Biological Systems</em>. Before that I received an <b>M.Sc.</b> in Computer Science and Applied Mathematics from <a href="https://www.polymtl.ca/" target="_blank" rel="noopener">Polytechnique Montréal</a>, with a thesis on approximate inference for Bayesian neural networks.</p>
+      <p>I am completing my <b>Ph.D.</b> in Computer Science and Engineering at the <a href="https://www.adelaide.edu.au/" target="_blank" rel="noopener">University of Adelaide</a>, on <em>Representation and Credit Assignment in Generative Flow Networks: From Probabilistic Forecasting to Masked Diffusion Models for Biological Systems</em>. Before that I received an <b>M.Sc.</b> in Computer Science and Applied Mathematics from <a href="https://www.polymtl.ca/" target="_blank" rel="noopener">Polytechnique Montréal</a>, with a thesis on approximate inference for Bayesian neural networks.</p>
     </div>
   </article>
 
   <section class="section research-focus">
-    <h2>Research Focus: Structured Probabilistic Inference</h2>
-    <p class="vision"><b>Research vision.</b> I want generative models that can reason over long horizons: models that know which of many intermediate decisions caused a good outcome. A broader goal of my work is to make long-context credit assignment tractable in large language models and other dynamical systems.</p>
+    <h2>Research Focus: World Models on Graphs</h2>
+    <p class="vision"><b>Research vision.</b> I want world models that can reason over long horizons: models that know which of many intermediate decisions caused a good outcome. The three ideas my work keeps returning to are <b>world models</b> (what an agent should learn about its environment), <b>reinforcement learning</b> (how reward assigns credit to the decisions that earned it), and <b>graph theory</b> (the DAG of partial states those decisions actually move through, and what its structure lets you prove). A broader goal is to make long-context credit assignment tractable in large language models and other dynamical systems.</p>
     <ol class="pillars">
       <li>
         <b>Structured masked diffusion:</b> <span class="q">Can we plan over what to unmask, not only what to generate?</span>
-        I treat masked diffusion as a walk on a graph of partially masked states, and use hierarchies of masked states and block DAGs for planning and value estimation.
-        <span class="selected-work"><em>Selected work:</em> <a href="publications.html#pub-hassen2027abstract">Abstract Planning for Unmasked DAGs</a> (TMLR, under review), <a href="publications.html#pub-hassen2027multistep">Multi-Step Trajectory Balance</a> (AISTATS, under review)</span>
+        I treat masked diffusion as a walk on a DAG of partially revealed states, and use hierarchies of masked states and block DAGs for planning, value estimation and exact reward-proportional sampling.
+        <span class="selected-work"><em>Selected work:</em> <a href="post.html?post=multi-step-diffusion-gflownets">Multistep diffu-GFN: Trajectory Balance on the Unmasking DAG</a> (under review), <a href="post.html?post=masked-states-credit-assignment">Abstract Planning for Unmasked Molecular DAGs</a> (in progress)</span>
       </li>
       <li>
         <b>Credit assignment in GFlowNets:</b> <span class="q">How should reward flow back through long, structured trajectories?</span>
         I design trajectory-balance objectives and state representations, in the spectral, quantized and latent block-graph domains, that make GFlowNet training stable and sample-efficient.
-        <span class="selected-work"><em>Selected work:</em> <a href="publications.html#pub-hassen2026spectral">Spectral GFlowNets</a> (ICML 2026), <a href="publications.html#pub-hassen2025adaptive">Adaptive Quantization in GFlowNets</a> (NeurIPS 2025), <a href="publications.html#pub-liu2023gflowout">GFlowOut</a> (ICML 2023)</span>
+        <span class="selected-work"><em>Selected work:</em> <a href="publications.html#pub-hassen2026spectral">Spectral GFlowNets</a> (ICML 2026), <a href="publications.html#pub-liu2023gflowout">GFlowOut</a> (ICML 2023), <a href="post.html?post=multi-step-diffusion-gflownets">per-token credit on the unmasking DAG</a> (under review)</span>
+      </li>
+      <li>
+        <b>Specified representations for scientific design:</b> <span class="q">What does the representation under a sampler decide, and can we compute it up front?</span>
+        I study what a latent space fixes before training starts — a sampler's distance from reward-proportionality, an irreducible error floor, the alignment ceiling a frozen biological encoder imposes — and specify that geometry rather than inheriting it from a self-supervised objective.
+        <span class="selected-work"><em>Selected work:</em> <a href="post.html?post=kernel-specified-world-models">Kernel-Specified World Models</a> (under review — <a href="post.html?post=specwm-synthetic-gate">results</a>), <a href="post.html?post=factorised-sequence-models">Factorised Sequence Models</a> (under review), <a href="post.html?post=platonic-jepa-biology">Platonic World Models for Biology</a> (in progress)</span>
       </li>
       <li>
         <b>Probabilistic models for science and forecasting:</b> <span class="q">Can one model carry calibrated uncertainty from time series to biology?</span>
         I build probabilistic sequence models for forecasting and biological systems, from foundation models for time series to drug-resistance and RNA-sequencing applications.
-        <span class="selected-work"><em>Selected work:</em> <a href="publications.html#pub-rasul2024lagllama">Lag-Llama</a> (ICML 2024), <a href="publications.html#pub-hassen2025flowselectivity">Flow-Selectivity SSM</a> (DICTA 2025, Best Paper), <a href="publications.html#pub-hassen2027latent">Latent Trajectory Balance</a> (TMLR, under review)</span>
+        <span class="selected-work"><em>Selected work:</em> <a href="publications.html#pub-rasul2024lagllama">Lag-Llama</a> (ICML 2024), <a href="publications.html#pub-hassen2025flowselectivity">Flow-Selectivity SSM</a> (DICTA 2025, Best Paper), <a href="publications.html#pub-hassen2025adaptive">Adaptive Quantization in GFlowNets</a> (NeurIPS 2025)</span>
       </li>
     </ol>
     <p>I am always happy to discuss collaborations. Feel free to <a href="mailto:nadhir.hassen@adelaide.edu.au">email me</a>.</p>
@@ -62,7 +67,7 @@
 
   <section class="section">
     <h2>work in progress</h2>
-    <p class="wip-intro">Current submissions and ongoing projects. Papers under review are written up as posts below.</p>
+    <p class="wip-intro">Current submissions and ongoing projects, newest first. Each links to a write-up of the argument; where results exist they are reported there too. CV: <a href="assets/pdf/CV_Postdoc.pdf">PDF</a>.</p>
     <div id="wip"></div>
   </section>
 

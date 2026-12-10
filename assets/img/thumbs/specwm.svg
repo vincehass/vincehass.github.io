@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" font-family="Roboto, Helvetica, Arial, sans-serif">
   <title>Kernel-specified world model: tempered spectrum feeding a closed loop</title>
   <style>
-    .bg{fill:#f7f7f8} .keep{fill:#b509ac} .drop{fill:#c9c9d1}
+    .bg{fill:#f7f7f8} .keep{fill:#1465D8} .drop{fill:#c9c9d1}
     .ln{fill:none;stroke:#2e7d4f;stroke-width:2}
     .dot{fill:#2e7d4f} .mut{fill:#8a8a95}
     @media (prefers-color-scheme: dark){
-      .bg{fill:#232325} .keep{fill:#c86fc2} .drop{fill:#4a4a52}
+      .bg{fill:#232325} .keep{fill:#5a9eff} .drop{fill:#4a4a52}
       .ln{stroke:#5bb985} .dot{fill:#5bb985} .mut{fill:#6f6f78}
     }
   </style>

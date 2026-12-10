@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="A frozen biological encoder admits only a finite number of alignable spectral directions, which caps any world model built on top of it; a Platonic Flow Kernel attains that cap, and cross-modal transfer is then one closed-form linear map.">
+  <title>The spectral alignment ceiling of a frozen biological anchor</title>
+  <style>
+    .bg{fill:#ffffff}
+    .tx{fill:#1b1b1d} .mut{fill:#6b6b75} .ttl{fill:#1b1b1d;font-weight:600}
+    .keep{fill:#1465D8} .drop{fill:#c9c9d1}
+    .cap{fill:none;stroke:#2e7d4f;stroke-width:2;stroke-dasharray:5 4}
+    .box{fill:#f7f7f8;stroke:#9a9aa5;stroke-width:1.5}
+    .kern{fill:#eaf6ef;stroke:#2e7d4f;stroke-width:2.5}
+    .ln{fill:none;stroke:#9a9aa5;stroke-width:1.5}
+    .ax{fill:none;stroke:#d5d5dc;stroke-width:1}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1c1c1d} .tx{fill:#e8e8e8} .ttl{fill:#e8e8e8} .mut{fill:#a5a5a8}
+      .keep{fill:#5a9eff} .drop{fill:#4a4a52} .cap{stroke:#5bb985}
+      .box{fill:#2a2a2d;stroke:#6f6f78} .kern{fill:#1e2e25;stroke:#5bb985}
+      .ln{stroke:#6f6f78} .ax{stroke:#3a3a40}
+    }
+  </style>
+  <defs>
+    <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9a9aa5"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="300"/>
+
+  <text class="ttl" x="14" y="22">(a) the anchor's spectrum caps what any head can align</text>
+  <g class="keep">
+    <rect x="24" y="58" width="14" height="112" rx="2"/><rect x="44" y="74" width="14" height="96" rx="2"/>
+    <rect x="64" y="90" width="14" height="80" rx="2"/><rect x="84" y="104" width="14" height="66" rx="2"/>
+    <rect x="104" y="116" width="14" height="54" rx="2"/>
+  </g>
+  <g class="drop">
+    <rect x="128" y="146" width="14" height="24" rx="2"/><rect x="148" y="154" width="14" height="16" rx="2"/>
+    <rect x="168" y="159" width="14" height="11" rx="2"/><rect x="188" y="163" width="14" height="7" rx="2"/>
+    <rect x="208" y="166" width="14" height="4" rx="2"/><rect x="228" y="168" width="14" height="2" rx="2"/>
+  </g>
+  <path class="cap" d="M121 46V188"/>
+  <text class="mut" x="126" y="44">alignment ceiling k</text>
+  <g class="ax"><path d="M18 170h232"/></g>
+  <text class="mut" x="18" y="190">eigenvalue index</text>
+  <text class="mut" x="18" y="212">Directions past the ceiling carry no signal the</text>
+  <text class="mut" x="18" y="228">frozen encoder can be held responsible for.</text>
+
+  <text class="ttl" x="300" y="22">(b) the kernel that attains it, and one map per modality</text>
+  <rect class="kern" x="320" y="58" width="132" height="54" rx="6"/>
+  <text class="tx" x="386" y="80" text-anchor="middle">Platonic</text>
+  <text class="tx" x="386" y="98" text-anchor="middle">Flow Kernel</text>
+
+  <g class="ln" marker-end="url(#pa)">
+    <path d="M452 85h58"/>
+  </g>
+  <rect class="box" x="516" y="58" width="104" height="54" rx="6"/>
+  <text class="tx" x="568" y="80" text-anchor="middle">shared</text>
+  <text class="tx" x="568" y="98" text-anchor="middle">latent space</text>
+
+  <g class="ln" marker-end="url(#pa)">
+    <path d="M568 112v24h-96v18"/>
+    <path d="M568 112v24h0v18"/>
+    <path d="M568 112v24h96v18"/>
+  </g>
+  <g class="box">
+    <rect x="420" y="154" width="104" height="34" rx="5"/>
+    <rect x="516" y="154" width="104" height="34" rx="5"/>
+    <rect x="612" y="154" width="104" height="34" rx="5"/>
+  </g>
+  <g class="tx" text-anchor="middle" font-size="12">
+    <text x="472" y="175">ESM-2</text>
+    <text x="568" y="175">Boltz-2</text>
+    <text x="664" y="175">scGPT</text>
+  </g>
+  <text class="mut" x="320" y="212">Cross-modal alignment is a single closed-form</text>
+  <text class="mut" x="320" y="228">linear map, fitted on ~10 paired examples.</text>
+
+  <path class="ln" d="M14 254h732" stroke-dasharray="4 4"/>
+  <text class="mut" x="14" y="276">Five design tasks — molecules, peptides, RNA, cell perturbation, resistance — share one latent space.</text>
+</svg>

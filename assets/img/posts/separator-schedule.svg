@@ -3,14 +3,14 @@
   <style>
     .bg{fill:#ffffff} .tx{fill:#1b1b1d} .mut{fill:#6b6b75}
     .node{fill:#ffffff;stroke:#7a7a85;stroke-width:1.5}
-    .hit{fill:#fdeaf8;stroke:#b509ac;stroke-width:2.2}
+    .hit{fill:#fdeaf8;stroke:#1465D8;stroke-width:2.2}
     .ok{fill:#eaf6ef;stroke:#2e7d4f;stroke-width:2.2}
     .ln{fill:none;stroke:#9a9aa5;stroke-width:1.5}
     .bad{fill:none;stroke:#c0612b;stroke-width:2.5}
     .good{fill:none;stroke:#2e7d4f;stroke-width:2.5}
     @media (prefers-color-scheme: dark){
       .bg{fill:#1c1c1d} .tx{fill:#e8e8e8} .mut{fill:#a5a5a8}
-      .node{fill:#2a2a2d;stroke:#8a8a95} .hit{fill:#2c2334;stroke:#c86fc2}
+      .node{fill:#2a2a2d;stroke:#8a8a95} .hit{fill:#15233a;stroke:#5a9eff}
       .ok{fill:#1e2e25;stroke:#5bb985} .ln{stroke:#6f6f78} .bad{stroke:#d8884f} .good{stroke:#5bb985}
     }
   </style>

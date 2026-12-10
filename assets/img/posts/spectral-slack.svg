@@ -4,14 +4,14 @@
     .bg{fill:#ffffff}
     .tx{fill:#1b1b1d}
     .mut{fill:#6b6b75}
-    .keep{fill:#b509ac}
+    .keep{fill:#1465D8}
     .drop{fill:#c9c9d1}
     .ax{stroke:#9a9aa5;stroke-width:1.4;fill:none}
     .trace{fill:#c0612b}
     .slack{fill:#2e7d4f}
     @media (prefers-color-scheme: dark){
       .bg{fill:#1c1c1d} .tx{fill:#e8e8e8} .mut{fill:#a5a5a8}
-      .keep{fill:#c86fc2} .drop{fill:#4a4a52} .ax{stroke:#6f6f78}
+      .keep{fill:#5a9eff} .drop{fill:#4a4a52} .ax{stroke:#6f6f78}
       .trace{fill:#d8884f} .slack{fill:#5bb985}
     }
   </style>

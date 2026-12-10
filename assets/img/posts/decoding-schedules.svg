@@ -3,12 +3,12 @@
   <style>
     .bg{fill:#ffffff} .tx{fill:#1b1b1d} .mut{fill:#6b6b75}
     .mask{fill:#d4d4dc;stroke:#9a9aa5;stroke-width:1.2}
-    .tok{fill:#ffffff;stroke:#b509ac;stroke-width:1.8}
+    .tok{fill:#ffffff;stroke:#1465D8;stroke-width:1.8}
     .ln{fill:none;stroke:#9a9aa5;stroke-width:1.4}
     .mono{font-family:"Roboto Mono",Menlo,monospace;font-size:12px}
     @media (prefers-color-scheme: dark){
       .bg{fill:#1c1c1d} .tx{fill:#e8e8e8} .mut{fill:#a5a5a8}
-      .mask{fill:#4a4a52;stroke:#7a7a85} .tok{fill:#26202c;stroke:#c86fc2}
+      .mask{fill:#4a4a52;stroke:#7a7a85} .tok{fill:#26202c;stroke:#5a9eff}
       .ln{stroke:#6f6f78}
     }
   </style>

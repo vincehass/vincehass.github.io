@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Exact total variation to the reward-proportional law by representation, on SynthFrag and ChemFrag. Kernel-aligned arms are lowest on both benchmarks.">
+  <title>Exact total variation to the reward-proportional law, by representation</title>
+  <style>
+    .bg{fill:#ffffff}
+    .tx{fill:#1b1b1d}
+    .mut{fill:#6b6b75}
+    .ttl{fill:#1b1b1d;font-weight:600}
+    .base{fill:#9a9aa5}
+    .acc{fill:#1465D8}
+    .ax{fill:none;stroke:#d5d5dc;stroke-width:1}
+    .whisk{fill:none;stroke:#1b1b1d;stroke-width:1.2;opacity:.55}
+    .ref{fill:none;stroke:#9a9aa5;stroke-width:1.2;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1c1c1d} .tx{fill:#e8e8e8} .ttl{fill:#e8e8e8} .mut{fill:#a5a5a8}
+      .base{fill:#6f6f78} .acc{fill:#5a9eff} .ax{stroke:#3a3a40}
+      .whisk{stroke:#e8e8e8} .ref{stroke:#6f6f78}
+    }
+  </style>
+  <rect class="bg" width="760" height="380"/>
+
+  <!-- panel a -->
+  <text class="ttl" x="14" y="22">(a) SynthFrag — exact TV, 7 seeds</text>
+  <g class="ax"><path d="M210 36V140"/></g>
+  <g>
+    <text class="tx" x="202" y="52" text-anchor="end">TB, raw descriptors</text>
+    <rect class="base" x="210" y="40" width="481" height="16" rx="3"/>
+    <text class="mut" x="699" y="52">0.500</text>
+
+    <text class="tx" x="202" y="78" text-anchor="end">TB, end-to-end MLP</text>
+    <rect class="base" x="210" y="66" width="481" height="16" rx="3"/>
+    <text class="mut" x="699" y="78">0.500</text>
+
+    <text class="tx" x="202" y="104" text-anchor="end">TB, self-predictive latent</text>
+    <rect class="base" x="210" y="92" width="385" height="16" rx="3"/>
+    <path class="whisk" d="M372 100h26M372 96v8M398 96v8"/>
+    <text class="mut" x="603" y="104">0.400</text>
+
+    <text class="tx" x="202" y="130" text-anchor="end">TB, kernel-aligned latent</text>
+    <rect class="acc" x="210" y="118" width="268" height="16" rx="3"/>
+    <path class="whisk" d="M255 126h26M255 122v8M281 122v8"/>
+    <text class="mut" x="486" y="130">0.279</text>
+  </g>
+  <path class="ref" d="M691 36V146"/>
+  <text class="mut" x="688" y="158" text-anchor="end">random library screen</text>
+
+  <!-- panel b -->
+  <text class="ttl" x="14" y="196">(b) ChemFrag — 2,600 real molecules, 272 oracle calls per arm</text>
+  <g class="ax"><path d="M210 210V340"/></g>
+  <g>
+    <text class="tx" x="202" y="226" text-anchor="end">Uniform screen (no sampler)</text>
+    <rect class="base" x="210" y="214" width="414" height="16" rx="3"/>
+    <text class="mut" x="632" y="226">0.430</text>
+
+    <text class="tx" x="202" y="252" text-anchor="end">Self-predictive JEPA + TB</text>
+    <rect class="base" x="210" y="240" width="254" height="16" rx="3"/>
+    <path class="whisk" d="M241 248h26M241 244v8M267 244v8"/>
+    <text class="mut" x="472" y="252">0.264</text>
+
+    <text class="tx" x="202" y="278" text-anchor="end">Kernel-aligned + TB</text>
+    <rect class="acc" x="210" y="266" width="151" height="16" rx="3"/>
+    <path class="whisk" d="M342 274h19M342 270v8M361 270v8"/>
+    <text class="mut" x="369" y="278">0.157</text>
+
+    <text class="tx" x="202" y="304" text-anchor="end">SpecWM-GFN (full)</text>
+    <rect class="acc" x="210" y="292" width="153" height="16" rx="3"/>
+    <path class="whisk" d="M350 300h13M350 296v8M363 296v8"/>
+    <text class="mut" x="371" y="304">0.159</text>
+
+    <text class="tx" x="202" y="330" text-anchor="end">− C2 pharmacophore</text>
+    <rect class="acc" x="210" y="318" width="136" height="16" rx="3"/>
+    <path class="whisk" d="M333 326h13M333 322v8M346 322v8"/>
+    <text class="mut" x="354" y="330">0.141</text>
+  </g>
+
+  <!-- shared x axis -->
+  <g class="ax"><path d="M210 348h481"/></g>
+  <g class="mut" text-anchor="middle" font-size="12">
+    <text x="210" y="366">0</text>
+    <text x="306" y="366">0.1</text>
+    <text x="402" y="366">0.2</text>
+    <text x="499" y="366">0.3</text>
+    <text x="595" y="366">0.4</text>
+    <text x="691" y="366">0.5</text>
+  </g>
+  <text class="mut" x="750" y="366" text-anchor="end">TV to the reward-proportional law (lower is better)</text>
+</svg>

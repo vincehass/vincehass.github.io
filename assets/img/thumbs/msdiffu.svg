@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" font-family="Roboto, Helvetica, Arial, sans-serif">
   <title>Block-wise decoding: masked tokens revealed in K steps</title>
   <style>
-    .bg{fill:#f7f7f8} .mask{fill:#d4d4dc} .tok{fill:#b509ac}
+    .bg{fill:#f7f7f8} .mask{fill:#d4d4dc} .tok{fill:#1465D8}
     .mut{fill:#8a8a95} .ar{stroke:#8a8a95;stroke-width:1.4;fill:none}
     @media (prefers-color-scheme: dark){
-      .bg{fill:#232325} .mask{fill:#4a4a52} .tok{fill:#c86fc2}
+      .bg{fill:#232325} .mask{fill:#4a4a52} .tok{fill:#5a9eff}
       .mut{fill:#6f6f78} .ar{stroke:#6f6f78}
     }
   </style>

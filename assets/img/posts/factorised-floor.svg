@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="A diagonal Gaussian head represents only position-additive rewards; a reward with interaction terms sits outside that class, leaving an error floor that no increase in network width removes.">
+  <title>The representable class of a diagonal Gaussian head, and the floor outside it</title>
+  <style>
+    .bg{fill:#ffffff}
+    .tx{fill:#1b1b1d} .mut{fill:#6b6b75} .ttl{fill:#1b1b1d;font-weight:600}
+    .rep{fill:#eaf6ef;stroke:#2e7d4f;stroke-width:2.5}
+    .acc{fill:#1465D8} .accs{fill:none;stroke:#1465D8;stroke-width:2}
+    .ax{fill:none;stroke:#d5d5dc;stroke-width:1}
+    .ln{fill:none;stroke:#9a9aa5;stroke-width:1.5}
+    .bar{fill:#9a9aa5}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1c1c1d} .tx{fill:#e8e8e8} .ttl{fill:#e8e8e8} .mut{fill:#a5a5a8}
+      .rep{fill:#1e2e25;stroke:#5bb985} .acc{fill:#5a9eff} .accs{stroke:#5a9eff}
+      .ax{stroke:#3a3a40} .ln{stroke:#6f6f78} .bar{fill:#6f6f78}
+    }
+  </style>
+  <rect class="bg" width="760" height="290"/>
+
+  <text class="ttl" x="14" y="22">(a) what the head can represent</text>
+  <ellipse class="rep" cx="180" cy="120" rx="150" ry="74"/>
+  <text class="tx" x="180" y="106" text-anchor="middle">rewards additive across</text>
+  <text class="tx" x="180" y="124" text-anchor="middle">sequence positions</text>
+  <text class="mut" x="180" y="146" text-anchor="middle">r(x) = Σ r(x, position)</text>
+  <circle class="acc" cx="318" cy="46" r="6"/>
+  <text class="tx" x="332" y="42">the reward you have</text>
+  <path class="accs" d="M318 52 268 82" stroke-dasharray="4 3"/>
+  <circle class="acc" cx="268" cy="82" r="3.5"/>
+  <text class="mut" x="332" y="60">(interacting positions)</text>
+  <text class="mut" x="276" y="98">floor</text>
+  <text class="mut" x="14" y="222">The gap is the closest additive reward's error — not an</text>
+  <text class="mut" x="14" y="238">optimisation gap. More width does not shrink it.</text>
+
+  <text class="ttl" x="420" y="22">(b) computable before training</text>
+  <g class="ax"><path d="M440 180h300"/><path d="M440 48v132"/></g>
+  <g class="bar">
+    <rect x="470" y="88" width="34" height="92" rx="3"/>
+    <rect x="530" y="112" width="34" height="68" rx="3"/>
+  </g>
+  <rect class="acc" x="620" y="60" width="34" height="120" rx="3"/>
+  <g class="mut" text-anchor="middle" font-size="12">
+    <text x="487" y="198">encoder</text>
+    <text x="547" y="198">reward</text>
+    <text x="637" y="198">floor</text>
+  </g>
+  <text class="mut" x="420" y="222">The encoder and the reward fix the floor,</text>
+  <text class="mut" x="420" y="238">so a campaign can be refused up front.</text>
+
+  <path class="ln" d="M14 262h732" stroke-dasharray="4 4"/>
+  <text class="mut" x="14" y="282">On 138 cyclic gramicidin S analogues, the potency variance lies outside the representable class.</text>
+</svg>

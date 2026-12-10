@@ -5,7 +5,7 @@
     .tx{fill:#1b1b1d}
     .mut{fill:#6b6b75}
     .box{fill:#f7f7f8;stroke:#9a9aa5;stroke-width:1.5}
-    .fast{fill:#f3edfa;stroke:#b509ac;stroke-width:1.8}
+    .fast{fill:#e7f0fd;stroke:#1465D8;stroke-width:1.8}
     .slow{fill:#fdf1e8;stroke:#c0612b;stroke-width:1.8}
     .kern{fill:#eaf6ef;stroke:#2e7d4f;stroke-width:2.5}
     .ln{fill:none;stroke:#9a9aa5;stroke-width:1.5}
@@ -14,7 +14,7 @@
       .tx{fill:#e8e8e8}
       .mut{fill:#a5a5a8}
       .box{fill:#2a2a2d;stroke:#6f6f78}
-      .fast{fill:#2c2334;stroke:#c86fc2}
+      .fast{fill:#15233a;stroke:#5a9eff}
       .slow{fill:#33261d;stroke:#d8884f}
       .kern{fill:#1e2e25;stroke:#5bb985}
       .ln{stroke:#6f6f78}
@@ -72,7 +72,7 @@
     <text x="30" y="276">● fast timescale: policy updates on a frozen latent manifold</text>
     <text x="400" y="276">● slow timescale: oracle labels, kernel rebuilt, encoder re-aligned</text>
   </g>
-  <circle cx="24" cy="272" r="4" fill="#b509ac"/>
+  <circle cx="24" cy="272" r="4" fill="#1465D8"/>
   <circle cx="394" cy="272" r="4" fill="#c0612b"/>
 
   <text class="mut" x="30" y="36" font-size="12">One object — the tempered teacher kernel — fixes the geometry, bounds the sampler, calibrates pessimism and governs stability.</text>

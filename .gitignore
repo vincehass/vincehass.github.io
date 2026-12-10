@@ -232,3 +232,7 @@ __marimo__/
 # Working files kept out of the published site
 website_prompt.md
 Nadhir_CV-3.pdf
+
+# Personal PDFs — kept locally, never committed or pushed
+assets/pdf/CV_Postdoc.pdf
+assets/pdf/SpecWM_GFN__Experiments_on_the_Synthetic_Gate.pdf

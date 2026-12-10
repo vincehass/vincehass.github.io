@@ -1,8 +1,8 @@
 ---
 title: "Masked States as a Graph: Credit Assignment for Masked Diffusion"
 date: "2026-11-20"
-tags: ["Research", "Tutorials"]
-summary: "Masked diffusion models can be read as a walk on a DAG of partially masked states. This post shows how that view connects them to GFlowNets and why trajectory balance helps with credit assignment."
+tags: ["Research", "Tutorials", "In progress"]
+summary: "Masked diffusion models can be read as a walk on a DAG of partially masked states. This post shows how that view connects them to GFlowNets, why trajectory balance helps with credit assignment, and where abstract planning over a hierarchy of masked states fits in."
 ---
 
 # Masked States as a Graph: Credit Assignment for Masked Diffusion
@@ -59,11 +59,11 @@ $$
 
 When $\mathcal{L}_{\mathrm{TB}} = 0$ for every trajectory, the marginal probability of sampling $x$ is $R(x) / Z$.
 
-### A note on the backward policy
+### The backward policy
 
 For masked diffusion, the backward policy has a natural choice: *re-mask* a uniformly random revealed block. This makes $P_B$ fixed and cheap, so the learning signal concentrates on $P_F$, which is the denoiser we actually want to train.
 
-## Multi-step and hierarchical extensions
+## Multi-step and hierarchical objectives
 
 Trajectory balance looks at the whole path, which gives unbiased but high-variance gradients on long trajectories. Two extensions trade bias for variance:
 
@@ -73,7 +73,20 @@ Trajectory balance looks at the whole path, which gives unbiased but high-varian
 | Trajectory balance | whole path | high | no (only $Z_\theta$) |
 | Multi-step TB | $K$-block sub-path | medium | at sub-path endpoints |
 
-Multi-step trajectory balance applies the balance condition to sub-trajectories of $K$ blocks. Planning over a *hierarchy* of masked states goes one step further and learns a value estimate on abstract states, so that the model can decide what to unmask before committing to how.
+Multi-step trajectory balance applies the balance condition to sub-trajectories of $K$ blocks — the version I work on is written up in [Trajectory Balance on the Unmasking DAG](post.html?post=multi-step-diffusion-gflownets).
+
+### Abstract planning over the hierarchy
+
+Planning over a *hierarchy* of masked states goes one step further, and this is the project that currently sits on this picture.
+
+The idea is to stop treating value estimation as something that happens on complete objects. Define a coarse level of the masked-state hierarchy — in molecule generation, a scaffold, or more generally a commitment about which region of the DAG a trajectory will live in — and learn a value estimate *there*. The coarse level then decides which region to enter; a fine level fills it in by fragment assembly. Credit is assigned in two places with different units: between abstractions, and within one.
+
+Two things make this worth separating from plain multi-step credit:
+
+- **The abstraction is a state, not a horizon.** Multi-step trajectory balance coarsens *time* — it groups $K$ transitions. A hierarchy coarsens *the state space*, so two trajectories that will end up in chemically different places are distinguished early, which is exactly when a sampler can still act on the distinction.
+- **Value on abstract states is cheap and reusable.** An estimate attached to a scaffold is amortised over every molecule built on it, which is the regime where a learned value function pays for itself.
+
+This is work in progress (opened August 2026, manuscript in preparation), and the honest status is that the construction is clear and the empirical question — whether coarse value estimates transfer across the fine level well enough to beat a flat sampler at matched evaluations — is open.
 
 > The broader hope is that the same structure, a DAG of partial states with credit assigned along it, will make long-context credit assignment tractable in language models and other dynamical systems.
 
@@ -82,5 +95,6 @@ Multi-step trajectory balance applies the balance condition to sub-trajectories 
 1. A masked diffusion sampler is a policy on a DAG of partially masked states.
 2. Viewing it that way lets us train it with GFlowNet objectives such as trajectory balance.
 3. Block graphs and multi-step objectives control the bias–variance trade-off of credit assignment.
+4. Coarsening the *state space* rather than the horizon gives a second, complementary place to assign credit — which is what abstract planning over a hierarchy of masked states is after.
 
 *Thanks for reading! Questions and comments are welcome by [email](mailto:nadhir.hassen@adelaide.edu.au).*

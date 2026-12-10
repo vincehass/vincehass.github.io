@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Registered versus measured exponents of the proposed spectral rate law. The epsilon exponent on the pinned one-dimensional design and the n-zero exponent on the identified grid both come out opposite in sign to the registered prediction.">
+  <title>Registered versus measured exponents of the spectral rate law</title>
+  <style>
+    .bg{fill:#ffffff}
+    .tx{fill:#1b1b1d} .mut{fill:#6b6b75} .ttl{fill:#1b1b1d;font-weight:600}
+    .ax{fill:none;stroke:#d5d5dc;stroke-width:1}
+    .zero{fill:none;stroke:#9a9aa5;stroke-width:1.2}
+    .reg{fill:none;stroke:#2e7d4f;stroke-width:2}
+    .ci{fill:none;stroke:#1465D8;stroke-width:2}
+    .pt{fill:#1465D8;stroke:#ffffff;stroke-width:2}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#1c1c1d} .tx{fill:#e8e8e8} .ttl{fill:#e8e8e8} .mut{fill:#a5a5a8}
+      .ax{stroke:#3a3a40} .zero{stroke:#6f6f78} .reg{stroke:#5bb985}
+      .ci{stroke:#5a9eff} .pt{fill:#5a9eff;stroke:#1c1c1d}
+    }
+  </style>
+  <rect class="bg" width="760" height="272"/>
+  <text class="ttl" x="14" y="22">Registered prediction vs. what was measured</text>
+
+  <!-- legend -->
+  <g>
+    <path class="reg" d="M300 34v14"/><text class="mut" x="308" y="46">registered</text>
+    <circle class="pt" cx="400" cy="41" r="5"/><text class="mut" x="410" y="46">measured (95% CI)</text>
+  </g>
+
+  <g class="zero"><path d="M401 62V196" stroke-dasharray="3 3"/></g>
+
+  <!-- row 1: epsilon exponent, pinned 1-D design -->
+  <text class="tx" x="196" y="86" text-anchor="end">ε · pinned 1-D sweep</text>
+  <path class="reg" d="M481 74v24"/>
+  <circle class="pt" cx="349" cy="86" r="5"/>
+  <text class="mut" x="339" y="90" text-anchor="end">−0.164</text>
+  <text class="mut" x="490" y="90">+0.25</text>
+
+  <!-- row 2: epsilon exponent, identified grid -->
+  <text class="tx" x="196" y="132" text-anchor="end">ε · identified grid (df 19)</text>
+  <path class="reg" d="M481 120v24"/>
+  <path class="ci" d="M383 132h250M383 127v10"/>
+  <circle class="pt" cx="633" cy="132" r="5"/>
+  <text class="mut" x="643" y="136">+0.726</text>
+
+  <!-- row 3: n0 exponent, identified grid -->
+  <text class="tx" x="196" y="178" text-anchor="end">n₀ · identified grid (df 19)</text>
+  <path class="reg" d="M322 166v24"/>
+  <path class="ci" d="M384 178h177M384 173v10M561 173v10"/>
+  <circle class="pt" cx="472" cy="178" r="5"/>
+  <text class="mut" x="482" y="170">+0.223</text>
+  <text class="mut" x="313" y="170" text-anchor="end">−0.25</text>
+
+  <!-- axis -->
+  <g class="ax"><path d="M210 204h510"/></g>
+  <g class="mut" text-anchor="middle" font-size="12">
+    <text x="210" y="222">−0.6</text>
+    <text x="337" y="222">−0.2</text>
+    <text x="401" y="222">0</text>
+    <text x="465" y="222">+0.2</text>
+    <text x="593" y="222">+0.6</text>
+    <text x="720" y="222">+1.0</text>
+  </g>
+  <text class="mut" x="14" y="242">Both exponents of Δ² ≍ √(ε/n₀) come out opposite in sign to the registered</text>
+  <text class="mut" x="14" y="260">prediction: ε on the design the specification pinned, n₀ on the one that identifies it.</text>
+</svg>

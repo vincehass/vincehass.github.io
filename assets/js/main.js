@@ -89,29 +89,62 @@
   /* ---------- publications ---------- */
   const venueColor = (v) => (window.VENUE_COLORS || {})[v] || "var(--theme)";
 
+  // Lists longer than this are elided; see formatAuthors.
+  const AUTHORS_SHOWN_IN_FULL = 8;
+  const LEAD_AUTHORS = 3;
+  const isMe = (a) => a.includes(S.lastName);
+  const mark = (a) => (isMe(a) ? `<span class="me">${esc(a)}</span>` : esc(a));
+
   function formatAuthors(authors) {
-    return authors
-      .map((a) => (a.includes(S.lastName) ? `<span class="me">${esc(a)}</span>` : esc(a)))
-      .join(", ")
-      .replace(/, ([^,]*)$/, authors.length > 2 ? ", and $1" : " and $1");
+    if (authors.length <= AUTHORS_SHOWN_IN_FULL) {
+      return authors
+        .map(mark)
+        .join(", ")
+        .replace(/, ([^,]*)$/, authors.length > 2 ? ", and $1" : " and $1");
+    }
+
+    // Long list: keep the lead authors and my own name, mark each omission with an
+    // ellipsis so every name keeps its true position, and close with "et al." when
+    // authors still follow. The count makes the elision explicit.
+    const keep = new Set();
+    for (let i = 0; i < LEAD_AUTHORS; i++) keep.add(i);
+    const me = authors.findIndex(isMe);
+    if (me >= 0) keep.add(me);
+
+    const idx = [...keep].sort((a, b) => a - b);
+    const parts = [];
+    idx.forEach((i, k) => {
+      if (k > 0 && i !== idx[k - 1] + 1) parts.push("&hellip;");
+      parts.push(mark(authors[i]));
+    });
+    const more = idx[idx.length - 1] < authors.length - 1;
+    return `${parts.join(", ")}${more ? ", et al." : ""} <span class="etal">(${authors.length} authors)</span>`;
   }
 
   function bibtex(p) {
     const authors = p.authors
       .map((a) => {
+        // Names are written "F. M. Surname"; everything after the leading
+        // initials is the surname, so "A. Van Den Hengel" -> "Van Den Hengel, A."
         const parts = a.trim().split(/\s+/);
-        const last = parts.pop();
-        return `${last}, ${parts.join(" ")}`;
+        let i = 0;
+        while (i < parts.length - 1 && /^[A-Z]\.?$/.test(parts[i])) i++;
+        const given = parts.slice(0, i).join(" ");
+        const surname = parts.slice(i).join(" ");
+        return given ? `${surname}, ${given}` : surname;
       })
       .join(" and ");
-    const isJournal = ["TMLR", "SSRN"].includes(p.venue);
+    const isJournal = ["TMLR", "JMLR", "SSRN"].includes(p.venue);
+    const isUnpublished = p.venue === "Review";
+    const kind = isUnpublished ? "unpublished" : isJournal ? "article" : "inproceedings";
     const lines = [
-      `@${isJournal ? "article" : "inproceedings"}{${p.id},`,
+      `@${kind}{${p.id},`,
       `  title     = {${p.title}},`,
       `  author    = {${authors}},`,
-      `  ${isJournal ? "journal  " : "booktitle"} = {${p.venueFull}},`,
-      `  year      = {${p.year}},`,
     ];
+    if (isUnpublished) lines.push(`  note      = {${p.venueFull}},`);
+    else lines.push(`  ${isJournal ? "journal  " : "booktitle"} = {${p.venueFull}},`);
+    lines.push(`  year      = {${p.year}},`);
     if (p.status) lines.push(`  note      = {${p.status}},`);
     if (p.arxiv) lines.push(`  eprint    = {${p.arxiv}},`, `  archivePrefix = {arXiv},`);
     if (p.website) lines.push(`  url       = {${p.website}},`);
@@ -136,7 +169,7 @@
         <div>
           <div class="title">${esc(p.title)}</div>
           <div class="author">${formatAuthors(p.authors)}</div>
-          <div class="periodical"><em>In ${esc(p.venueFull)}</em>, ${p.year}${p.status ? `<span class="status">${esc(p.status)}</span>` : ""}</div>
+          <div class="periodical"><em>${["TMLR", "JMLR", "SSRN", "Review"].includes(p.venue) ? "" : "In "}${esc(p.venueFull)}</em>, ${p.year}${p.status ? `<span class="status">${esc(p.status)}</span>` : ""}</div>
           ${p.award ? `<div class="award"><i class="fa-solid fa-trophy"></i> ${esc(p.award)}</div>` : ""}
           <div class="links">${btns.join("")}</div>
           ${p.abstract ? `<div class="collapsible" id="${uid}-abs"><div><p class="box">${esc(p.abstract)}</p></div></div>` : ""}
@@ -330,7 +363,7 @@
           <a class="wip-thumb" href="${esc(w.href)}" aria-hidden="true" tabindex="-1"><img src="${esc(w.thumb)}" alt=""></a>
           <div class="wip-body">
             <h3><a href="${esc(w.href)}">${esc(w.title)}</a></h3>
-            <div class="wip-meta"><span class="wip-status">${esc(w.status)}</span>${w.venue ? `<span class="wip-venue">${esc(w.venue)}</span>` : ""}</div>
+            <div class="wip-meta"><span class="wip-status">${esc(w.status)}</span>${w.venue ? `<span class="wip-venue">${esc(w.venue)}</span>` : ""}${w.date ? `<span class="wip-date">${esc(w.date)}</span>` : ""}</div>
             <p>${esc(w.text)}</p>
           </div>
         </li>`).join("")}</ul>`;
@@ -410,7 +443,7 @@
         listEl.innerHTML = `<p class="empty">No posts found. Serve the folder over HTTP (e.g. <code>python3 -m http.server</code>) so Markdown files can be loaded.</p>`;
         return;
       }
-      const preferred = ["Research", "Tutorials", "Notes"];
+      const preferred = ["Research", "Tutorials", "Results", "Under review", "In progress"];
       const all = [...new Set([...preferred, ...posts.flatMap((p) => p.tags)])];
       let active = "All";
       pillsEl.innerHTML = ["All", ...all].map((t) => `<button class="pill ${t === "All" ? "active" : ""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");

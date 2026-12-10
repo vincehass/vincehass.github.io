@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>cv | Nadhir Hassen</title>
-  <meta name="description" content="Curriculum vitae of Nadhir Hassen, Ph.D.: education, research experience, awards and service.">
+  <meta name="description" content="Curriculum vitae of Nadhir Hassen: world models, reinforcement learning and graph theory — education, research experience, awards and service.">
   <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,10 +18,10 @@
 <main class="container">
   <header class="page-header">
     <h1>cv</h1>
-    <p>Machine learning researcher in generative modelling and probabilistic inference.</p>
+    <p>Machine learning researcher in world models, reinforcement learning and graph-structured generative modelling.</p>
   </header>
   <div class="cv-actions">
-    <a class="btn-primary" href="assets/pdf/nadhir-hassen-cv.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Download PDF</a>
+    <a class="btn-primary" href="assets/pdf/CV_Postdoc.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Download PDF</a>
   </div>
 
   <section class="card">
@@ -34,10 +34,15 @@
   </section>
 
   <section class="card">
+    <h3><i class="fa-solid fa-lightbulb"></i>Research Interest</h3>
+    <p class="plain">I build <b>generative world models</b> and study them at the point where <b>reinforcement learning</b> meets <b>graph theory</b>: an agent acting over a directed acyclic graph of partial states, trained to sample in proportion to a reward rather than to maximise it, with credit for that reward having to travel back along the graph. I exploit the structure of that graph — hierarchies of masked states, block DAGs, separator and elimination orders — to make training scalable and to prove what a representation fixes before training starts, and I apply the result to molecule design, drug resistance, cell perturbation modelling and time-series forecasting. A broader goal is to make long-context credit assignment tractable in large language models and other dynamical systems.</p>
+  </section>
+
+  <section class="card">
     <h3><i class="fa-solid fa-graduation-cap"></i>Education</h3>
     <ul>
       <li>
-        <div class="date"><span>2023 – 2026</span></div>
+        <div class="date"><span>2023 – 2027</span></div>
         <div>
           <div class="what">Ph.D., Computer Science and Engineering</div>
           <div class="where">University of Adelaide, Australia</div>
@@ -66,33 +71,26 @@
     <h3><i class="fa-solid fa-briefcase"></i>Experience</h3>
     <ul>
       <li>
-        <div class="date"><span>2023 – 2026</span></div>
+        <div class="date"><span>2023 – 2027</span></div>
         <div>
           <div class="what">Researcher, Australian Institute for Machine Learning (AIML)</div>
           <div class="where">Adelaide University, Australia</div>
           <div class="detail">Research on generative flow networks and masked diffusion models for structured scientific data. Current projects:
             <ol>
-              <li>abstract planning for unmasked DAGs, framed as value estimation over a hierarchy of masked states, for molecule generation;</li>
-              <li>latent trajectory balance on the block graph of a masked diffusion model, applied to Gramicidin S drug resistance;</li>
-              <li>multi-step trajectory balance for sampling K-block DAGs on Seq-RNA data.</li>
+              <li>kernel-specified world models for structure-based molecule generation;</li>
+              <li>representational limits of latent trajectory balance in masked diffusion models, applied to Gramicidin S drug resistance;</li>
+              <li>multi-step trajectory balance for sampling K-block DAGs on Seq-RNA data;</li>
+              <li>abstract planning for unmasked DAGs, framed as value estimation over a hierarchy of masked states.</li>
             </ol>
           </div>
         </div>
       </li>
       <li>
-        <div class="date"><span>2019 – 2026</span></div>
+        <div class="date"><span>2019 – 2027</span></div>
         <div>
           <div class="what">Machine Learning Researcher</div>
           <div class="where">Mila – Quebec AI Institute, Montréal, Canada</div>
           <div class="detail">Deep reasoning in large language models, reinforcement learning and probabilistic inference.</div>
-        </div>
-      </li>
-      <li>
-        <div class="date"><span>2024 – 2025</span></div>
-        <div>
-          <div class="what">Machine Learning Engineer Intern</div>
-          <div class="where">Intact × Mila partnership, Montréal, Canada</div>
-          <div class="detail">Long-term insurance customer retention through constrained MDPs under strict risk and budget limits.</div>
         </div>
       </li>
       <li>
@@ -107,11 +105,43 @@
   </section>
 
   <section class="card">
-    <h3><i class="fa-solid fa-diagram-project"></i>Current Projects</h3>
+    <h3><i class="fa-solid fa-diagram-project"></i>Projects and Works in Progress</h3>
     <ul>
-      <li><div class="date"><span>08/2026 –</span></div><div><div class="what">Abstract Planning for Unmasked DAG</div><div class="detail">Abstract planning as value estimation over a hierarchy of masked states (molecule generation).</div></div></li>
-      <li><div class="date"><span>09/2026 –</span></div><div><div class="what">Latent Trajectory Balance on the Block Graph of a Masked Diffusion Model</div><div class="detail">Trajectory balance on the block graph, with a conditional density on a vector state and a kernel on the parents of that same graph, applied to Gramicidin S drug resistance.</div></div></li>
-      <li><div class="date"><span>10/2026 –</span></div><div><div class="what">Multi-Step Trajectory Balance for Masked Diffusion Models</div><div class="detail">Sampling K-block DAGs for Seq-RNA data.</div></div></li>
+      <li>
+        <div class="date"><span>12/2026 –</span></div>
+        <div>
+          <div class="what"><a href="post.html?post=platonic-jepa-biology">Platonic Joint-Embedding Predictive World Models for Biology via Generative Flow Networks</a></div>
+          <div class="detail">Proves that any frozen biological foundation encoder (ESM-2, Boltz-2, scGPT) imposes an exact spectral alignment ceiling <em>k<sub>p</sub></em>; that every anchor admits a Platonic Flow Kernel attaining it; and that cross-modal alignment then reduces to a single closed-form linear map fitted on roughly ten paired examples. Unifies five biological design tasks — small molecules, peptides, RNA, cell perturbation and resistance prediction — within one latent space.</div>
+        </div>
+      </li>
+      <li>
+        <div class="date"><span>11/2026 –</span></div>
+        <div>
+          <div class="what"><a href="post.html?post=kernel-specified-world-models">Kernel-Specified World Models for Structure-Based Molecule Generation</a></div>
+          <div class="detail">Replaces generic self-supervised objectives in structure-based design with a multi-channel biochemical teacher kernel that explicitly defines the latent geometry. Shows that a single tempered kernel jointly governs conformer invariance, the sampler's total-variation floor, uncertainty calibration and closed-loop stability, accompanied by two pre-registered benchmarks across three kinases and three GPCRs. <a href="post.html?post=specwm-synthetic-gate">Interim results on the synthetic gate</a> (Dec 2026): kernel alignment cuts total variation by 44% and 40% on the two benchmarks; the spectral rate law advanced to explain it is refuted.</div>
+        </div>
+      </li>
+      <li>
+        <div class="date"><span>10/2026 –</span></div>
+        <div>
+          <div class="what"><a href="post.html?post=multi-step-diffusion-gflownets">Multistep diffu-GFN: Trajectory Balance on the Unmasking DAG</a></div>
+          <div class="detail">Addresses reward-proportional fine-tuning of masked diffusion language models, where exact sequence likelihoods average over <em>L</em>! unmasking orders and typically force reliance on an ELBO or a one-pass surrogate. Formulates any-order unmasking directly as a GFlowNet over a DAG of partially revealed sequences; trajectory balance with an order-prior backward policy cancels the schedule probability and requires only per-step denoiser conditionals, generalising cleanly to <em>K</em> blocks. Proves the objective is surrogate-free for Gibbs sampling, order-invariant for single-token blocks on strictly positive rewards, and bounded in KL divergence by the training residual plus a measurable reference-coherence term; establishes block-level exactness conditions (<em>K</em>&nbsp;&lt;&nbsp;<em>L</em>, with a product-measure floor at <em>K</em>&nbsp;=&nbsp;1) and uses learned state flows to isolate per-token credit. Includes a pre-registered protocol across synthetic, molecule-perturbation, RNA-design and QM9 testbeds.</div>
+        </div>
+      </li>
+      <li>
+        <div class="date"><span>09/2026 –</span></div>
+        <div>
+          <div class="what"><a href="post.html?post=factorised-sequence-models">Factorised Sequence Models: Latent Trajectory Balance for Masked Diffusion Models</a></div>
+          <div class="detail">Proves that the diagonal Gaussian head used for latent-space trajectory balance represents only rewards additive across sequence positions, creating an irreducible error floor independent of network width that can be computed from the reward and the encoder before training. On 138 cyclic gramicidin S analogues, shows tight variance in antibacterial potency lies outside this representable class. Manuscript under double-blind review.</div>
+        </div>
+      </li>
+      <li>
+        <div class="date"><span>08/2026 –</span></div>
+        <div>
+          <div class="what"><a href="post.html?post=masked-states-credit-assignment">Abstract Planning for Unmasked Molecular DAGs</a></div>
+          <div class="detail">Abstract planning framed as value estimation over a hierarchy of masked states rather than over complete objects: a coarse level proposes which region of the unmasking DAG to enter, a fine level fills it in. Applied to molecule generation, where the useful abstractions are scaffolds and the fine level is fragment assembly.</div>
+        </div>
+      </li>
     </ul>
   </section>
 
@@ -139,7 +169,7 @@
 
   <section class="card">
     <h3><i class="fa-solid fa-book"></i>Publications</h3>
-    <p class="plain">10 papers and preprints at venues including ICML, NeurIPS, AAAI and DICTA. See the <a href="publications.html">full publication list</a>.</p>
+    <p class="plain">11 papers and preprints at venues including ICML, NeurIPS, JMLR, AAAI and DICTA, with three manuscripts under double-blind review. See the <a href="publications.html">full publication list</a>.</p>
   </section>
 
   <section class="card">

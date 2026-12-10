@@ -7,11 +7,13 @@ summary: "A design loop has a generator, a slow accurate oracle, and a learned r
 
 # Kernel-Specified World Models for Structure-Based Molecule Generation
 
-> **Status: under review (ICLR 2027).** This post is a readable walk through the paper's argument. No experimental result is reported: the benchmarks are pre-registered, and the acceptance thresholds are fixed before any run.
+> **Status: under double-blind review.** This post is a readable walk through the paper's argument; it reports no numbers, because the benchmarks were pre-registered and the acceptance thresholds fixed before any run.
+>
+> **Update, 10 December 2026 — the synthetic gate has been run.** The representational claims below hold; the spectral rate law in §1 is refuted on the only design that can identify it. Results and the full accounting are in [SpecWM-GFN at the Synthetic Gate](post.html?post=specwm-synthetic-gate). Read §1 as the argument I made, not as the argument the data support.
 
 A structure-based design loop has three parts: a generator that proposes molecules, a slow accurate oracle that scores them, and a learned representation sitting between the two. The first two get all the attention. This work is about the third, and about a single observation: **the representation is usually whatever a self-supervised objective happens to produce, and it does not have to be.**
 
-## The two failure modes a design loop compounds
+## Two failure modes in a design loop
 
 Co-folding models changed what an evaluator can be. BOLTZ-2 returns a full-atom complex, an interface confidence (ipTM) and a predicted affinity — a far better signal than a docking score, and far too slow for a generative loop. One complex costs tens of seconds, while a GFlowNet trained to sample proportionally to reward consumes $10^5$–$10^7$ reward evaluations. That forces a two-timescale architecture: a fast learned surrogate inside the loop, the oracle outside it, periodic active-learning refreshes.
 
@@ -23,7 +25,7 @@ Two failure modes compound inside that architecture.
 
 Both failures are statements about the geometry of one latent space. So we specify that geometry instead of inheriting it.
 
-## One object, six jobs
+## One kernel, six roles
 
 A **teacher kernel** states which partially built molecules should be close. It is built from four channels: oracle affinity paired with protein–ligand interaction fingerprints, a label-Gram channel, ensemble-averaged pharmacophore geometry, and assembly order. We double-centre it, temper its leading $m$ eigenvalues by $\alpha \in [0,1]$, and regress the encoder's Gram matrix onto the result:
 
@@ -38,7 +40,7 @@ A GFlowNet then assembles fragments on the resulting manifold. The claim of the 
 
 The same kernel does four further jobs inside the loop, and we prove the four corresponding results.
 
-### 1. It certifies how much cheap-conformer noise survives
+### 1. Conformer invariance
 
 Write the input as $(s, \nu)$: content and nuisance. We want the encoder to ignore $\nu$ — the particular cheap conformer drawn for a state. The useful quantity is the response to a nuisance swap, and an exact identity reduces it to a *nuisance variance* at each frame, which in turn reduces to bounding one trace.
 
@@ -55,9 +57,11 @@ is what we call the **spectral slack**.
 
 A matching construction shows the resulting $\varepsilon^{1/4}$ rate cannot be improved without a hypothesis the alignment loss does not supply. The certificate also improves as $m$ decreases — at a cost in expressivity, which is why $m$ is swept rather than fixed from theory.
 
+> **Refuted (December 2026).** This is the rate law the synthetic gate was built to test, and it does not survive. On the identified three-predictor design the $n_0$ exponent comes out at $+0.2227$ against a registered $-0.25$, and on the pinned one-dimensional sweep the $\varepsilon$ exponent comes out at $-0.164$ against a registered $+0.25$. The nuisance response the certificate is about *does* fall, by $5.2\times$, and reproduces on two oracles; the spectral account of why is wrong. See [the results post](post.html?post=specwm-synthetic-gate).
+
 One honest caveat, stated in the paper and worth repeating: this certificate is about the *conformer cache*. What decides transfer to physics is the Wasserstein distance from that cache to the bioactive ensemble, which no amount of training reduces. So we measure it rather than infer invariance from the loop.
 
-### 2. It bounds how far the sampler can sit from reward-proportionality
+### 2. The sampler’s total-variation floor
 
 The policy acts on the frozen manifold through a random-feature lift, and the trajectory-balance residual $u_\theta$ decomposes by the law of total variance into a representation term and an optimisation term:
 
@@ -69,7 +73,7 @@ The first term does not go away with better optimisation. It leaves a **floor** 
 
 This is the strongest form of the thesis: a GFlowNet trained to perfect optimisation error on a noisy representation still misses reward-proportionality by the floor term. **Representation quality is a hard bound on what the sampler can be.**
 
-### 3. It calibrates the pessimism that keeps the sampler honest
+### 3. Calibrated pessimism
 
 The fast-timescale reward uses a kernel-ridge head in the latent RKHS, whose predictive variance $u(x)$ is a function of the same Gram matrix the alignment loss regresses — a pure novelty measure, large exactly on the out-of-distribution scaffolds a diverse sampler proposes. The reward subtracts $\beta_{\mathrm{eff}} u(x)$, and the construction is in that coefficient:
 
@@ -79,7 +83,7 @@ $$
 
 The kernel-ridge width is valid only to the extent that the student Gram matrix equals the target, so **the measured alignment error is the calibration constant of the pessimism term**, not a side metric — and it is already computed every step. The loop is pessimistic for sampling and optimistic for acquisition, which is coherent only because both are computed in the same aligned geometry.
 
-### 4. It controls what happens when new labels move the teacher
+### 4. Closed-loop stability
 
 Each round of labels can move the kernel, and a moving teacher invalidates the manifold the policy was trained on. Tempering gives a computable step size via the truncation gap $g_\alpha$, and the policy and random-feature frequencies are transported by a Procrustes factor at every re-alignment — because a small subspace rotation does *not* bound the change of coordinates inside it, and the frozen policy consumes coordinates.
 
@@ -91,23 +95,25 @@ $$
 
 so **it contracts if and only if the loop gain $L_K L_P < 1$, for every trust-region size $\rho$**. The steady state is independent of $\rho$; $\rho$ sets only the rate. A trust region cannot create stability, only slow convergence. The instruction that follows is to *measure* the loop gain — a regression of $a_t$ on $a_{t-1}$ gives it — rather than to tune $\rho$ against instability.
 
-## Credit assignment needs the right sampling scheme
+## Pair sampling and the trajectory channel
 
 One result surprised us enough to change a line of the data pipeline. The trajectory channel of the kernel is supposed to relate latent similarity to flow. Under **within-episode** pair sampling it does not: a fragment-assembly DAG is *graded* — every state is occupied at exactly one depth — so the joint occupation probability cancels and the target reduces to a function of the depth gap alone, with no flow dependence at all.
 
 Under **replay-stream** sampling, with windows that may cross episode boundaries, the correspondence holds: latent cosine similarity becomes an admissible potential for subtrajectory credit, weighted by $1/F(s')$ so the geometry favours continuations that are reachable but low-flow rather than high-traffic ones. The implementation consequence is one line; the difference in what the channel means is total.
 
-## What is actually released
+## Benchmarks and current status
 
-No experimental result is reported in this version, and the paper is explicit that Sections 5 and 6 are protocols rather than summaries. What exists:
+No experimental result is reported in *this version* of the paper, which is explicit that Sections 5 and 6 are protocols rather than summaries. What it stages:
 
 - **SynthFrag**, a CPU benchmark whose reward-proportional target is computable in closed form by dynamic programming, so the sampler's error is *measured* rather than estimated.
 - **ChemFrag**, 2600 real fragment-assembled molecules with conformer ensembles as the nuisance variable and a documented surrogate oracle — explicitly *not* a learned affinity model, so no number it produces transfers to measured affinity.
 - Both **pre-registered**: arms, metrics and acceptance thresholds fixed before any run, including the readouts we expect to come out flat, with the thresholds shipped as executable assertions so a run that misses one fails loudly.
 
-The program they stage is a benchmark on three kinases and three class A GPCRs with BOLTZ-2 as oracle, each experiment stated with its goal, the difficulty it is designed around, and a falsification condition — sized to a single 16–24 GB GPU.
+Behind that gate sits the biological programme: a benchmark on **three kinases and three class A GPCRs** with BOLTZ-2 as a frozen oracle, each experiment stated with its goal, the difficulty it is designed around, and a falsification condition — sized to a single 16–24 GB GPU.
 
-## The part I would push on
+Both synthetic benchmarks have since been run, and the ordering rule is doing its job: the gate is **shut**, so no oracle budget has been spent. The short version is that kernel alignment reduces total variation to the reward-proportional law by 44% on SynthFrag and 40% on ChemFrag against a self-predictive JEPA latent, with the conformer-swap response cut $5.2\times$ and the linear probe *rising* rather than collapsing — and that the spectral rate law offered to explain all of it is not supported by the data. The full accounting, including the two negative ablations and the arm whose trajectory-balance loss is lowest while its sampling accuracy is worst, is in [SpecWM-GFN at the Synthetic Gate](post.html?post=specwm-synthetic-gate).
+
+## Open assumptions
 
 Two appendices pair every assumption we could not discharge with a measurement or a replacement: the RKHS ball behind the confidence width is replaced by a weighted split-conformal quantile costing 15.6% of the oracle budget; the two-timescale convergence claim is replaced by input-to-state stability; the completion-based identifiability route is simply unavailable at our block size, and we say so rather than implying the stronger guarantee.
 
