@@ -7,7 +7,7 @@ summary: "Latent-space trajectory balance puts a diagonal Gaussian head on a sum
 
 # Factorised Sequence Models
 
-> **Status: under double-blind review.** This post walks through the argument. The empirical content is a single negative result on a real peptide dataset, and the point of the paper is that you could have predicted it without running anything.
+> **Status: under double-blind review.**
 
 Training a GFlowNet over a masked diffusion model in *latent* space is an attractive shortcut. Rather than placing a policy on the combinatorial state — a partially masked sequence over a vocabulary — you encode the state to a vector and put a tractable density on that vector. The usual choice is a diagonal Gaussian head, because it is cheap, it gives you a log-density in closed form, and trajectory balance needs exactly that.
 

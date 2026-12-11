@@ -7,7 +7,7 @@ summary: "A design loop has a generator, a slow accurate oracle, and a learned r
 
 # Kernel-Specified World Models for Structure-Based Molecule Generation
 
-> **Status: under double-blind review.** This post is a readable walk through the paper's argument; it reports no numbers, because the benchmarks were pre-registered and the acceptance thresholds fixed before any run.
+> **Status: under double-blind review.**
 >
 > **Update, 10 December 2026 — the synthetic gate has been run.** The representational claims below hold; the spectral rate law in §1 is refuted on the only design that can identify it. Results and the full accounting are in [SpecWM-GFN at the Synthetic Gate](post.html?post=specwm-synthetic-gate). Read §1 as the argument I made, not as the argument the data support.
 

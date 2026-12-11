@@ -7,7 +7,7 @@ summary: "Reward-proportional fine-tuning of a masked diffusion model is blocked
 
 # Multistep diffu-GFN: Trajectory Balance on the Unmasking DAG
 
-> **Status: under double-blind review.** The evaluation in the paper is a *design*: predictions and refutation criteria are registered in advance so they cannot be adjusted to whatever the runs produce. A pilot established the cost accounting and exposed a training failure; nothing beyond that is claimed.
+> **Status: under double-blind review.**
 
 Molecules, peptides, promoters and aptamers are all strings over a small alphabet, and masked (absorbing-state) discrete diffusion has become the dominant way to generate them. Two of its properties make it attractive for design: it conditions on *any* pattern of revealed positions, so a designer can pin a motif and sample the rest, and it can reveal several positions in a single network evaluation.
 

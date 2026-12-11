@@ -7,7 +7,7 @@ summary: "Every frozen biological foundation encoder imposes an exact ceiling on
 
 # Platonic World Models for Biology
 
-> **Status: in progress (December 2026), manuscript in preparation.** This post states the argument and the three results it rests on. No experimental result is reported yet.
+> **Status: in progress, manuscript in preparation.**
 
 Biological design has acquired a set of very good frozen encoders. ESM-2 reads protein sequence, Boltz-2 reads structure and predicts binding, scGPT reads single-cell transcriptomes. Everyone building a generative loop on top of them does roughly the same thing: take the frozen embeddings, train a head, hope the head keeps what the downstream task needs.
 
